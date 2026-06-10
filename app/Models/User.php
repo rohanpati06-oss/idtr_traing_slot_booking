@@ -20,4 +20,12 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+
+    public function institute()
+    {
+        return $this->belongsTo(
+            \App\Models\Institute::class,
+            'institute_id'
+        );
+    }
 }

@@ -12,12 +12,12 @@ class TrainingProgramController extends Controller
     {
         $programs = TrainingProgram::latest()->get();
 
-        return view('training-programs.index', compact('programs'));
+        return view('admin.training-programs.index', compact('programs'));
     }
 
     public function create()
     {
-        return view('training-programs.create');
+        return view('admin.training-programs.create');
     }
 
     public function store(Request $request)
@@ -37,7 +37,7 @@ class TrainingProgramController extends Controller
     {
         $program = TrainingProgram::findOrFail($id);
 
-        return view('training-programs.edit', compact('program'));
+        return view('admin.training-programs.edit', compact('program'));
     }
 
     public function update(Request $request, $id)

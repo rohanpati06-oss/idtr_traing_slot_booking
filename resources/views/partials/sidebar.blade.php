@@ -136,6 +136,19 @@
                         </p>
                     </a>
                 </li>
+                <!-- Institute Users -->
+                <li class="nav-item menu-item">
+                    <a href="{{ route('users.index') }}"
+                    class="nav-link {{ request()->routeIs('users.*') ? 'active bg-primary text-white' : 'text-light' }}">
+
+                        <i class="nav-icon bi bi-people-fill"></i>
+
+                        <p class="ms-2 mb-0">
+                            Institute Users
+                        </p>
+
+                    </a>
+                </li>
 
                 @endif
 
@@ -145,7 +158,7 @@
 
                 <li class="nav-item menu-item">
                     <a href="{{ route('institute.dashboard') }}"
-                       class="nav-link {{ request()->routeIs('institute.dashboard') ? 'active bg-primary text-white' : 'text-light' }}">
+                    class="nav-link {{ request()->routeIs('institute.dashboard') ? 'active bg-primary text-white' : 'text-light' }}">
 
                         <i class="nav-icon bi bi-speedometer"></i>
 
@@ -156,8 +169,8 @@
                 </li>
 
                 <li class="nav-item menu-item">
-                    <a href="#"
-                       class="nav-link text-light">
+                    <a href="{{ route('institute.applicants') }}"
+                    class="nav-link {{ request()->routeIs('institute.applicants') ? 'active bg-primary text-white' : 'text-light' }}">
 
                         <i class="nav-icon bi bi-people"></i>
 

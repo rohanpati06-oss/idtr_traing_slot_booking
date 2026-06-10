@@ -37,7 +37,6 @@
                 @foreach($institutes as $institute)
 
                 <tr>
-
                     <td>{{ $institute->id }}</td>
 
                     <td>{{ $institute->institute_name }}</td>

@@ -11,12 +11,12 @@ class InstituteController extends Controller
     public function index()
     {
         $institutes = Institute::latest()->get();
-        return view('institutes.index', compact('institutes'));
+        return view('admin.institutes.index', compact('institutes'));
     }
 
     public function create()
     {
-        return view('institutes.create');
+        return view('admin.institutes.create');
     }
 
     public function store(Request $request)
@@ -35,7 +35,7 @@ class InstituteController extends Controller
     {
         $institute = Institute::findOrFail($id);
 
-        return view('institutes.edit', compact('institute'));
+        return view('admin.institutes.edit', compact('institute'));
     }
 
     public function update(Request $request, $id)
@@ -55,4 +55,6 @@ class InstituteController extends Controller
         return redirect()->route('institutes.index')
             ->with('success', 'Institute Deleted Successfully');
     }
+
+    
 }

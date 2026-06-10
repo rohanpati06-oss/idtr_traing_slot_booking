@@ -51,6 +51,10 @@
             <button type="submit" class="btn btn-primary">
                 Update
             </button>
+            <a href="{{ route('admin/batches.index') }}"
+            class="btn btn-danger">
+                Back
+            </a>
 
         </form>
 

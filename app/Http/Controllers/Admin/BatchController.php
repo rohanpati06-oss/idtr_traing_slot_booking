@@ -17,7 +17,7 @@ class BatchController extends Controller
             ->orderBy('id', 'asc')
             ->get();
 
-        return view('batches.index', compact('batches'));
+        return view('admin.batches.index', compact('batches'));
     }
 
     public function create()
@@ -27,7 +27,7 @@ class BatchController extends Controller
         $programs = TrainingProgram::where('status',1)->get();
 
         return view(
-            'batches.create',
+            'admin.batches.create',
             compact('institutes','programs')
         );
     }
@@ -67,41 +67,21 @@ class BatchController extends Controller
 
         ]);
 
-        /*
-        |--------------------------------------------------------------------------
-        | Training Program
-        |--------------------------------------------------------------------------
-        */
-
+        // Training Program
         $program = TrainingProgram::findOrFail(
             $request->training_program_id
         );
 
-        /*
-        |--------------------------------------------------------------------------
-        | Start Date
-        |--------------------------------------------------------------------------
-        */
-
+        //Start Date
         $startDate = Carbon::parse(
             $request->batch_start_date
         );
 
-        /*
-        |--------------------------------------------------------------------------
-        | End Date
-        |--------------------------------------------------------------------------
-        */
-
+        // End Date
         $endDate = $startDate->copy()
             ->addDays($program->duration_days);
 
-        /*
-        |--------------------------------------------------------------------------
-        | Slot Calculation
-        |--------------------------------------------------------------------------
-        */
-
+        // Slot Calculation
         $reservePercent = $program->reserve_quota_percent;
 
         $reserveSlots = floor(
@@ -110,22 +90,12 @@ class BatchController extends Controller
 
         $normalSlots = $request->total_capacity - $reserveSlots;
 
-        /*
-        |--------------------------------------------------------------------------
-        | Booking Close
-        |--------------------------------------------------------------------------
-        */
-
+        ///Booking Close
         $normalBookingClose = $startDate->copy()->subDay();
 
         $reserveBookingClose = $startDate->copy()->subDay();
 
-        /*
-        |--------------------------------------------------------------------------
-        | Create Batch
-        |--------------------------------------------------------------------------
-        */
-
+        //Create Batch
         Batch::create([
 
             'institute_id'          => $request->institute_id,
@@ -174,7 +144,7 @@ class BatchController extends Controller
         $programs = TrainingProgram::where('status',1)->get();
 
         return view(
-            'batches.edit',
+            'admin.batches.edit',
             compact(
                 'batch',
                 'institutes',

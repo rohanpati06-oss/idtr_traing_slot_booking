@@ -26,6 +26,7 @@
 
 
         <!-- User Dropdown -->
+         @if(auth()->check())
         <li class="nav-item dropdown">
 
             <a class="nav-link d-flex align-items-center"
@@ -82,6 +83,7 @@
         </li>
 
     </ul>
+    @endif
 
 </div>
 </nav>

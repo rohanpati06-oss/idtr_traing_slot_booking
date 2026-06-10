@@ -89,9 +89,9 @@
                         </a>
 
                         <form action="{{ route('batches.destroy',$batch->id) }}"
-                              method="POST"
-                              style="display:inline-block;"
-                              onsubmit="return confirm('Are you sure want to delete this batch?')">
+                            method="POST"
+                            class="delete-form"
+                            style="display:inline-block;">
 
                             @csrf
                             @method('DELETE')
@@ -136,39 +136,71 @@ href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
 
 <script>
 
-$(document).ready(function () {
+    $(document).ready(function () {
 
-    $('#batchTable').DataTable({
+        $('#batchTable').DataTable({
 
-        responsive: true,
+            responsive: true,
 
-        pageLength: 10,
+            pageLength: 10,
 
-        lengthMenu: [10, 25, 50, 100],
+            lengthMenu: [10, 25, 50, 100],
 
-        ordering: true,
+            ordering: true,
 
-        language: {
+            language: {
 
-            search: "Search:",
+                search: "Search:",
 
-            lengthMenu: "Show _MENU_ entries",
+                lengthMenu: "Show _MENU_ entries",
 
-            info: "Showing _START_ to _END_ of _TOTAL_ batches",
+                info: "Showing _START_ to _END_ of _TOTAL_ batches",
 
-            paginate: {
+                paginate: {
 
-                previous: "Prev",
+                    previous: "Prev",
 
-                next: "Next"
+                    next: "Next"
+
+                }
 
             }
 
-        }
+        });
 
     });
 
-});
+
+    $(document).on('submit', '.delete-form', function(e){
+
+        e.preventDefault();
+
+        let form = this;
+
+        Swal.fire({
+
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+
+            showCancelButton: true,
+
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+
+            confirmButtonText: 'Yes, Delete it!'
+
+        }).then((result) => {
+
+            if(result.isConfirmed){
+
+                form.submit();
+
+            }
+
+        });
+
+    });
 
 </script>
 
